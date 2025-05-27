@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nissa - Full-stack engineer portfolio">
+    <title>Nisandu | Full-stack Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+  </head>
+  <body class="font-sans text-gray-900 transition-colors duration-300 bg-gray-50 dark:bg-dark-800 dark:text-gray-100">
+    <div id="app">
+      <!-- Navigation -->
+      <nav id="navbar" class="fixed z-50 w-full py-4 transition-all duration-300">
+        <div class="container flex items-center justify-between px-4 mx-auto md:px-8">
+          <div class="text-2xl font-bold text-transparent logo bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 bg-clip-text">
+            Nisandu Gimhan
+          </div>
+          <div class="items-center hidden space-x-8 md:flex">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <button id="theme-toggle" class="p-2 transition-colors rounded-full hover:bg-gray-200 dark:hover:bg-dark-600">
+              <i class="fas fa-moon dark:hidden"></i>
+              <i class="hidden fas fa-sun dark:block"></i>
+            </button>
+          </div>
+          <div class="flex items-center md:hidden">
+            <button id="theme-toggle-mobile" class="p-2 mr-4 transition-colors rounded-full hover:bg-gray-200 dark:hover:bg-dark-600">
+              <i class="fas fa-moon dark:hidden"></i>
+              <i class="hidden fas fa-sun dark:block"></i>
+            </button>
+            <button id="mobile-menu-button" class="text-2xl">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+        <div id="mobile-menu" class="absolute left-0 right-0 hidden py-4 transition-all bg-white shadow-lg md:hidden top-full dark:bg-dark-700">
+          <div class="container flex flex-col px-4 mx-auto space-y-4">
+            <a href="#home" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Home</a>
+            <a href="#about" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">About</a>
+            <a href="#skills" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Skills</a>
+            <a href="#projects" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Projects</a>
+            <a href="#contact" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section id="home" class="relative flex items-center justify-center min-h-screen overflow-hidden">
+        <div id="particles-container" class="absolute inset-0 z-0"></div>
+        <div class="container z-10 px-4 mx-auto md:px-8">
+          <div class="text-center">
+            <h1 class="mb-4 text-5xl font-bold md:text-7xl" data-aos="fade-up">
+              Hi, I'm <span class="text-transparent bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 bg-clip-text">Nisandu</span>
+            </h1>
+            <h2 class="mb-8 text-xl md:text-2xl" data-aos="fade-up" data-aos-delay="300">
+              <span id="typing-text"></span>
+            </h2>
+            <div class="flex flex-col justify-center mb-12 space-y-4 sm:flex-row sm:space-y-0 sm:space-x-6" data-aos="fade-up" data-aos-delay="600">
+              <a href="#projects" class="btn-primary">
+                View Projects <i class="ml-2 fas fa-arrow-right"></i>
+              </a>
+              <a href="#contact" class="btn-secondary">
+                Contact Me <i class="ml-2 fas fa-envelope"></i>
+              </a>
+            </div>
+            <div class="absolute transform -translate-x-1/2 bottom-10 left-1/2 animate-bounce">
+              <a href="#about" class="text-3xl text-primary-500">
+                <i class="fas fa-chevron-down"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-24 bg-gray-100 dark:bg-dark-700">
+        <div class="container px-4 mx-auto md:px-8">
+          <h2 class="section-title" data-aos="fade-up">About Me</h2>
+          <div class="grid items-center grid-cols-1 gap-12 md:grid-cols-2">
+            <div class="order-2 md:order-1" data-aos="fade-right">
+              <p class="mb-6 text-lg">
+                I'm a full-stack engineer in the making, passionately exploring the vast world of software development. 
+                With a curious mind and dedicated approach, I'm constantly learning new technologies and building projects
+                that challenge my skills.
+              </p>
+              <p class="mb-6 text-lg">
+                My journey in tech started with a fascination for how digital solutions can solve real-world problems. 
+                Whether it's crafting intuitive user interfaces or architecting robust backend systems, I strive for 
+                excellence in every line of code I write.
+              </p>
+              <p class="text-lg">
+                When I'm not coding, you can find me exploring new technologies, contributing to open-source, or brainstorming
+                my next project idea.
+              </p>
+            </div>
+            <div class="flex justify-center order-1 md:order-2" data-aos="fade-left">
+              <div class="relative w-64 h-64 avatar-container md:w-80 md:h-80">
+                <div class="avatar-bg absolute inset-0 rounded-full bg-gradient-to-br from-primary-300 via-secondary-400 to-accent-300 animate-gradient bg-[length:400%_400%]"></div>
+                <div class="absolute flex items-center justify-center bg-white rounded-full avatar-content inset-4 dark:bg-dark-600">
+                  <img src="img/profile-pic (2).png" alt="Nissa's Profile Photo" class="object-cover w-full h-full rounded-full" />
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="py-24">
+        <div class="container px-4 mx-auto md:px-8">
+          <h2 class="section-title" data-aos="fade-up">My Skills</h2>
+          <div class="grid grid-cols-2 gap-6 mt-12 sm:grid-cols-3 md:grid-cols-4">
+            <!-- Skill cards will be generated by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="py-24 bg-gray-100 dark:bg-dark-700">
+        <div class="container px-4 mx-auto md:px-8">
+          <h2 class="section-title" data-aos="fade-up">My Projects</h2>
+          <div class="flex flex-wrap justify-center mt-8 mb-12 space-x-4">
+            <button class="project-filter-btn active" data-filter="all">All</button>
+            <button class="project-filter-btn" data-filter="frontend">Frontend</button>
+            <button class="project-filter-btn" data-filter="backend">Backend</button>
+            <button class="project-filter-btn" data-filter="fullstack">Full Stack</button>
+          </div>
+          <div class="grid grid-cols-1 gap-8 mt-4 md:grid-cols-2 lg:grid-cols-3 projects-container">
+            <!-- Project cards will be generated by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-24">
+        <div class="container px-4 mx-auto md:px-8">
+          <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+          <div class="grid grid-cols-1 gap-12 mt-12 lg:grid-cols-2">
+            <div data-aos="fade-right">
+              <h3 class="mb-6 text-2xl font-bold">Let's Talk</h3>
+              <p class="mb-8 text-lg">
+                Have a project in mind or just want to say hello? Feel free to reach out!
+                I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
+              </p>
+              <div class="space-y-4">
+                <div class="flex items-center">
+                  <div class="mr-4 text-2xl text-primary-500"><i class="fas fa-envelope"></i></div>
+                  <span>nissa@example.com</span>
+                </div>
+                <div class="flex items-center">
+                  <div class="mr-4 text-2xl text-primary-500"><i class="fas fa-map-marker-alt"></i></div>
+                  <span>San Francisco, CA</span>
+                </div>
+              </div>
+              <div class="flex mt-8 space-x-6">
+                <a href="#" class="social-icon">
+                  <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-icon">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="social-icon">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </div>
+            </div>
+            <div data-aos="fade-left">
+              <form id="contact-form" class="space-y-6">
+                <div class="form-group">
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" id="name" name="name" class="form-input" required>
+                  <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" id="email" name="email" class="form-input" required>
+                  <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea id="message" name="message" class="h-32 form-input" required></textarea>
+                  <span class="error-message" id="message-error"></span>
+                </div>
+                <button type="submit" class="w-full btn-primary">
+                  Send Message <i class="ml-2 fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-8 text-white bg-gray-900">
+        <div class="container px-4 mx-auto md:px-8">
+          <div class="flex flex-col items-center justify-between md:flex-row">
+            <div class="mb-4 text-center md:text-left md:mb-0">
+              <div class="mb-2 text-2xl font-bold text-transparent bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 bg-clip-text">
+                Nissa
+              </div>
+              <p>&copy; 2025 All Rights Reserved</p>
+            </div>
+            <div class="flex space-x-6">
+              <a href="#" class="transition-colors hover:text-primary-400">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="#" class="transition-colors hover:text-primary-400">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="#" class="transition-colors hover:text-primary-400">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="transition-colors hover:text-primary-400">
+                <i class="fab fa-dribbble"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <button id="scroll-to-top" class="fixed p-3 text-white transition-opacity rounded-full shadow-lg opacity-0 bottom-6 right-6 bg-primary-500">
+          <i class="fas fa-arrow-up"></i>
+        </button>
+      </footer>
+    </div>
+    
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+      <div class="fixed inset-0 bg-black opacity-50 modal-overlay"></div>
+      <div class="z-50 w-11/12 mx-auto overflow-hidden bg-white rounded-lg shadow-lg modal-container dark:bg-dark-700 md:max-w-md">
+        <div class="px-6 py-8 text-center modal-content">
+          <div class="mb-4 text-5xl text-success-500">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3 class="mb-2 text-2xl font-bold">Success!</h3>
+          <p class="mb-6">Your message has been sent successfully.</p>
+          <button id="modal-close" class="btn-primary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
