@@ -44,17 +44,17 @@ export function initProjects() {
       title: 'Portfolio Website',
       description: 'A responsive portfolio website showcasing projects and skills using modern web technologies.',
       image: 'img/cv.png',
-      tags: ['HTML', 'CSS', 'JavaScript', 'Responsive Design'],
+      tags: ['HTML', 'Tailwind CSS', 'JavaScript', 'Responsive Design'],
       category: 'frontend',
-      github: '#',
+      github: 'https://github.com/NisanduGimhan/Portfolio-Website',
       demo: '#'
     },
     {
-      title: 'Data Analysis Tool',
-      description: 'A backend service for data processing and analysis with visualization endpoints.',
-      image: 'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      tags: ['hon', 'Flask', 'Pandas', 'NumPy'],
-      category: 'backend',
+      title: 'URL Shortner',
+      description: 'Full-stack URL Shortener App that lets users shorten links, manage them via a personal dashboard, and track clicks, locations, and QR codes with real-time analytics.',
+      image: 'img/url.png',
+      tags: ['Angular', 'Spring Boot', 'Tailwind CSS', 'Supabase'],
+      category: 'fullstack',
       github: '#',
       demo: '#'
     }
