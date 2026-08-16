@@ -1,123 +1,163 @@
 export function initProjects() {
   const projectsContainer = document.querySelector('.projects-container');
   const filterButtons = document.querySelectorAll('.project-filter-btn');
-  
-  // Projects data
+
+  if (!projectsContainer) return;
+
+  // Projects dataset with explicit Production vs Academic status & no GitHub links
   const projects = [
     {
-      title: 'Café Oasis',
-      description: 'A full-featured e-commerce platform with product catalog, cart, and checkout functionality.',
+      id: 'art-gallery',
+      title: 'Art Gallery Platform',
+      period: '11/2025 – Present',
+      subtitle: 'Online Art Marketplace & Fintech Discovery Platform',
+      description: 'This is a global online gallery built for one purpose: to give Sri Lankan art the authenticated, borderless marketplace it has never had. Every artwork carries a signed certificate and an onchain passport. Every collector, wherever they are, buys with confidence. Every artist gets a platform that treats their work and their income seriously.',
+      image: 'img/Coconart.png',
+      tags: ['NestJS', 'Next.js', 'Elasticsearch', 'BetterAuth', 'PostgreSQL', 'TanStack', 'AWS S3', 'Grafana', 'shadcn/ui'],
+      category: 'featured',
+      isProduction: true,
+      demo: '#'
+    },
+    {
+      id: 'echo-ai',
+      title: 'Echo – AI Customer Support Agent',
+      period: '09/2025 – 10/2025',
+      subtitle: 'Voice Analysis & Agentic RAG Workflows',
+      description: 'AI-powered customer support system analyzing voice interactions to extract intent and sentiment. Integrated vector search and semantic retrieval pipelines for automated context-aware support.',
+      image: 'img/cho.jpg',
+      tags: ['Python', 'LangChain', 'Vector DB', 'Speech Processing', 'Agentic AI', 'RAG'],
+      category: 'ai',
+      isProduction: true,
+      demo: '#'
+    },
+    {
+      id: 'pnyx-survey',
+      title: 'PNYX Digital Survey Platform',
+      period: '03/2025 – 09/2025',
+      subtitle: 'Monetized & Anonymous Survey System',
+      description: 'Contributed end-to-end frontend implementation and API integrations for Quick Survey and Anonymous Survey features. Enables respondents to earn rewards and surveyors to gather insights.',
+      image: 'img/PNYX.png',
+      tags: ['Spring Boot', 'React', 'RTK Query', 'MySQL', 'Figma', 'Docker', 'Swagger'],
+      category: 'featured',
+      isProduction: true,
+      demo: '#'
+    },
+    {
+      id: 'cafe-oasis',
+      title: 'Café Oasis E-Commerce Platform',
+      period: 'Academic Project',
+      subtitle: 'Full-Stack Cafe Ordering & Admin Management',
+      description: 'A full-featured cafe e-commerce app with cart functionality, PayHere payment integration, automated email receipts, and a real-time admin management dashboard.',
       image: 'img/cafe.png',
-      tags: ['Angular', 'Tailwind CSS','Spring Boot', 'MySQL', 'PayHere','JWT'],
+      tags: ['Angular 17', 'Spring Boot', 'Tailwind CSS', 'MySQL', 'PayHere', 'JWT'],
       category: 'fullstack',
-      github: 'https://github.com/NisanduGimhan/cafe-oasis-Backend',
+      isProduction: false,
       demo: '#'
     },
     {
-      title: 'Moss Burger',
-      description: 'Irestaurant management system with basic CRUD operations for menu items, customers and orders.',
+      id: 'moss-burger',
+      title: 'Moss Burger POS & Admin System',
+      period: 'Academic Project',
+      subtitle: 'Restaurant Management & Order Processing',
+      description: 'Restaurant management web system built with layered architecture for order placement, menu item management, customer tracking, and real-time inventory updates.',
       image: 'img/moss.png',
-      tags: ['HTML', 'CSS', 'JavaScript','Spring Boot','MySQL','Google Guice'],
-      category: 'fullstack',
-      github: 'https://github.com/NisanduGimhan/mosburger_frontend',
-      demo: '#'
-    },
-    {
-      title: 'Library Managment system ',
-      description: 'Built a standalone library system with layered architecture and Hibernate ORM.',
-      image: 'img/library.png',
-      tags: ['Java', 'JavaFX', 'MySQL', 'CSS','JasperReports','Jasypt','AnimateFX','Hibernate'],
+      tags: ['Spring Boot', 'HTML5', 'CSS3', 'JavaScript', 'MySQL', 'Google Guice'],
       category: 'backend',
-      github: 'https://github.com/NisanduGimhan/LibraryFx',
+      isProduction: false,
       demo: '#'
     },
     {
-      title: 'Virtual 3D Art Exhibition - Art Gallery',
-      description: 'Created an immersive virtual art exhibition experience, allowing users to explore artworks in realistic 3D environments.',
+      id: 'library-fx',
+      title: 'Library Management System',
+      period: 'Academic Project',
+      subtitle: 'Layered Desktop App with Hibernate ORM',
+      description: 'Standalone library desktop application with layered architecture, Hibernate ORM, JasperReports integration for receipts/reports, and encrypted user auth.',
+      image: 'img/library.png',
+      tags: ['Java', 'JavaFX', 'Hibernate ORM', 'MySQL', 'JasperReports', 'Jasypt'],
+      category: 'backend',
+      isProduction: false,
+      demo: '#'
+    },
+    {
+      id: 'art-3d',
+      title: 'Virtual 3D Art Exhibition',
+      period: 'Academic Project',
+      subtitle: 'Immersive WebGL Gallery Experience',
+      description: 'An interactive virtual art exhibition platform created with Three.js, rendering realistic 3D gallery environments and interactive artwork inspect nodes in the browser.',
       image: 'img/art.png',
-      tags: ['Three.js', 'JavaScript', 'HTML UI','CSS'],
+      tags: ['Three.js', 'JavaScript', 'HTML5 UI', 'CSS3', 'WebGL'],
       category: 'frontend',
-      github: 'https://github.com/NisanduGimhan/3D_Art_Exhibitionn',
-      demo: '#'
-    },
-    {
-      title: 'Portfolio Website',
-      description: 'A responsive portfolio website showcasing projects and skills using modern web technologies.',
-      image: 'img/cv.png',
-      tags: ['HTML', 'Tailwind CSS', 'JavaScript', 'Responsive Design'],
-      category: 'frontend',
-      github: 'https://github.com/NisanduGimhan/Portfolio-Website',
-      demo: '#'
-    },
-    {
-      title: 'URL Shortner',
-      description: 'Full-stack URL Shortener App that lets users shorten links, manage them via a personal dashboard, and track clicks, locations, and QR codes with real-time analytics.',
-      image: 'img/url.png',
-      tags: ['Angular', 'Spring Boot', 'Tailwind CSS', 'Supabase'],
-      category: 'fullstack',
-      github: '#',
+      isProduction: false,
       demo: '#'
     }
   ];
-  
-  // Generate project cards
+
   function generateProjects(filter = 'all') {
-    // Clear existing projects
     projectsContainer.innerHTML = '';
-    
-    // Filter projects
-    const filteredProjects = filter === 'all' 
-      ? projects 
-      : projects.filter(project => project.category === filter);
-    
-    // Create project cards
+
+    const filteredProjects = filter === 'all'
+      ? projects
+      : projects.filter(p => p.category === filter || (filter === 'featured' && (p.category === 'featured' || p.category === 'ai')));
+
     filteredProjects.forEach((project, index) => {
       const projectCard = document.createElement('div');
-      projectCard.className = 'project-card';
+      projectCard.className = 'project-card group hover:border-primary-500/40 transition-all duration-300 transform hover:-translate-y-2';
       projectCard.setAttribute('data-aos', 'fade-up');
-      projectCard.setAttribute('data-aos-delay', (index * 100).toString());
-      
+      projectCard.setAttribute('data-aos-delay', (index * 80).toString());
+
       projectCard.innerHTML = `
-        <div class="project-img">
-          <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover">
-        </div>
-        <div class="project-content">
-          <h3 class="project-title">${project.title}</h3>
-          <p class="text-gray-600 dark:text-gray-300">${project.description}</p>
-          <div class="project-tags">
-            ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+        <div class="project-img relative overflow-hidden h-52 bg-gray-200 dark:bg-dark-600">
+          <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span class="text-xs font-semibold px-3 py-1 bg-primary-500 text-white rounded-full">
+              <i class="far fa-calendar-alt mr-1"></i>${project.period}
+            </span>
           </div>
-          <div class="project-links">
-            <a href="${project.github}" class="project-link" target="_blank">
-              <i class="fab fa-github mr-2"></i> View Code
-            </a>
-            <a href="${project.demo}" class="project-link" target="_blank">
-              <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-            </a>
+        </div>
+        <div class="project-content p-6 flex flex-col justify-between flex-grow">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="project-title text-lg font-bold text-gray-900 dark:text-white group-hover:text-primary-500 transition-colors">${project.title}</h3>
+            </div>
+            <p class="text-xs font-medium text-accent-500 dark:text-accent-400 mb-3">${project.subtitle}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">${project.description}</p>
+          </div>
+          <div>
+            <div class="project-tags flex flex-wrap gap-1.5 mb-5">
+              ${project.tags.map(tag => `<span class="px-2.5 py-1 text-xs rounded-md bg-gray-100 dark:bg-dark-600 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-dark-500">${tag}</span>`).join('')}
+            </div>
+            <div class="project-links flex items-center justify-between border-t border-gray-100 dark:border-dark-600 pt-4">
+              ${project.isProduction ? `
+                <span class="inline-flex items-center text-xs font-bold px-3 py-1 rounded-full bg-accent-500/10 text-accent-600 dark:text-accent-400 border border-accent-500/30">
+                  <i class="fas fa-check-circle mr-1.5"></i> Production Level
+                </span>
+              ` : `
+                <span class="inline-flex items-center text-xs font-bold px-3 py-1 rounded-full bg-secondary-500/10 text-secondary-600 dark:text-secondary-300 border border-secondary-500/30">
+                  <i class="fas fa-graduation-cap mr-1.5"></i> Academic Project
+                </span>
+              `}
+              
+              ${project.demo && project.demo !== '#' ? `
+                <a href="${project.demo}" class="inline-flex items-center text-sm font-semibold text-primary-500 hover:text-primary-600" target="_blank">
+                  <i class="fas fa-external-link-alt mr-1.5"></i> View Details
+                </a>
+              ` : ''}
+            </div>
           </div>
         </div>
       `;
-      
+
       projectsContainer.appendChild(projectCard);
     });
   }
-  
-  // Initialize projects
+
   generateProjects();
-  
-  // Handle filter buttons
+
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-      // Remove active class from all buttons
       filterButtons.forEach(btn => btn.classList.remove('active'));
-      
-      // Add active class to clicked button
       button.classList.add('active');
-      
-      // Get filter value
       const filter = button.getAttribute('data-filter');
-      
-      // Generate filtered projects
       generateProjects(filter);
     });
   });

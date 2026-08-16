@@ -5,6 +5,8 @@ export function initNavigation() {
   const mobileMenuButton = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
   
+  if (!navbar) return;
+
   // Handle navbar on scroll
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
@@ -17,83 +19,84 @@ export function initNavigation() {
   });
   
   // Mobile menu toggle
-  mobileMenuButton.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-    
-    // Toggle icon between bars and x
-    const icon = mobileMenuButton.querySelector('i');
-    if (icon.classList.contains('fa-bars')) {
-      icon.classList.remove('fa-bars');
-      icon.classList.add('fa-times');
-    } else {
-      icon.classList.remove('fa-times');
-      icon.classList.add('fa-bars');
-    }
-  });
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      
+      const icon = mobileMenuButton.querySelector('i');
+      if (icon) {
+        if (icon.classList.contains('fa-bars')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      }
+    });
+  }
   
-  // Handle navigation link clicks
+  // Handle navigation link clicks safely
   [...navLinks, ...mobileNavLinks].forEach(link => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
-      
-      // Hide mobile menu when a link is clicked
-      if (!link.classList.contains('nav-link')) {
-        mobileMenu.classList.add('hidden');
-        const icon = mobileMenuButton.querySelector('i');
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-      }
-      
-      // Smooth scroll to section
       const targetId = link.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
       
-      window.scrollTo({
-        top: targetSection.offsetTop - 100,
-        behavior: 'smooth'
-      });
-      
-      // Update active link
-      updateActiveNavLink();
+      // Only run internal smooth scrolling for anchor links starting with #
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        
+        if (mobileMenu && !link.classList.contains('nav-link')) {
+          mobileMenu.classList.add('hidden');
+          if (mobileMenuButton) {
+            const icon = mobileMenuButton.querySelector('i');
+            if (icon) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          }
+        }
+        
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          window.scrollTo({
+            top: targetSection.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+        
+        updateActiveNavLink();
+      }
     });
   });
   
   // Update active navigation link based on scroll position
   function updateActiveNavLink() {
     const scrollPosition = window.scrollY;
-    
-    // Get all sections
     const sections = document.querySelectorAll('section');
     
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 150;
+      const sectionTop = section.offsetTop - 120;
       const sectionBottom = sectionTop + section.offsetHeight;
       const sectionId = `#${section.id}`;
       
       if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-        // Remove active class from all links
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-        });
-        mobileNavLinks.forEach(link => {
-          link.classList.remove('active');
-        });
-        
-        // Add active class to corresponding links
         navLinks.forEach(link => {
           if (link.getAttribute('href') === sectionId) {
             link.classList.add('active');
+          } else if (link.getAttribute('href')?.startsWith('#')) {
+            link.classList.remove('active');
           }
         });
         mobileNavLinks.forEach(link => {
           if (link.getAttribute('href') === sectionId) {
             link.classList.add('active');
+          } else if (link.getAttribute('href')?.startsWith('#')) {
+            link.classList.remove('active');
           }
         });
       }
     });
   }
   
-  // Initialize active link on page load
   updateActiveNavLink();
 }

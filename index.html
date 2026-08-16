@@ -1,306 +1,596 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/image.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Nissa - Full-stack engineer portfolio">
-    <title>Nisandu | Full-stack Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="/src/styles/main.css">
-  </head>
-  <body class="font-sans text-gray-900 transition-colors duration-300 bg-gray-50 dark:bg-dark-800 dark:text-gray-100">
-    <div id="app">
-      <!-- Navigation -->
-      <nav id="navbar" class="fixed z-50 w-full py-4 transition-all duration-300">
-        <div class="container flex items-center justify-between px-4 mx-auto md:px-8">
-          <div class="text-2xl font-bold text-transparent logo bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 bg-clip-text">
-            Nisandu Gimhan
-          </div>
-          <div class="items-center hidden space-x-8 md:flex">
-            <a href="#home" class="nav-link">Home</a>
-            <a href="#about" class="nav-link">About</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#contact" class="nav-link">Contact</a>
-            <button id="theme-toggle" class="p-2 transition-colors rounded-full hover:bg-gray-200 dark:hover:bg-dark-600">
-              <i class="fas fa-moon dark:hidden"></i>
-              <i class="hidden fas fa-sun dark:block"></i>
-            </button>
-          </div>
-          <div class="flex items-center md:hidden">
-            <button id="theme-toggle-mobile" class="p-2 mr-4 transition-colors rounded-full hover:bg-gray-200 dark:hover:bg-dark-600">
-              <i class="fas fa-moon dark:hidden"></i>
-              <i class="hidden fas fa-sun dark:block"></i>
-            </button>
-            <button id="mobile-menu-button" class="text-2xl">
-              <i class="fas fa-bars"></i>
-            </button>
-          </div>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/image.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Nisandu Gimhan - Associate Software Engineer Portfolio | Spring Boot, NestJS, Agentic AI, Vector RAG, Cloud DevOps & Distributed Systems">
+  <title>Nisandu Gimhan | Associate Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+
+<body
+  class="font-sans text-gray-900 transition-colors duration-300 bg-gray-50 dark:bg-dark-800 dark:text-gray-100 selection:bg-primary-500 selection:text-white">
+  <div id="app">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed z-50 w-full py-4 transition-all duration-300">
+      <div class="container flex items-center justify-between px-4 mx-auto md:px-8">
+        <a href="#home"
+          class="text-2xl font-black tracking-tight text-transparent bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 bg-clip-text hover:opacity-90 transition-opacity">
+          Nisandu<span class="text-primary-500"> Gimhan</span>
+        </a>
+
+        <div class="items-center hidden space-x-6 lg:flex">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#references" class="nav-link">References</a>
+          <a href="#contact" class="nav-link">Contact</a>
+
+          <a href="https://www.linkedin.com/in/nisandug" target="_blank"
+            class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-primary-500 text-white hover:bg-primary-600 transition-colors flex items-center gap-1.5 shadow-sm shadow-primary-500/30">
+            <i class="fab fa-linkedin text-sm"></i> LinkedIn
+          </a>
+
+          <button id="theme-toggle"
+            class="p-2 transition-colors rounded-xl bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 text-gray-700 dark:text-gray-200">
+            <i class="fas fa-moon dark:hidden"></i>
+            <i class="hidden fas fa-sun dark:block"></i>
+          </button>
         </div>
-        <div id="mobile-menu" class="absolute left-0 right-0 hidden py-4 transition-all bg-white shadow-lg md:hidden top-full dark:bg-dark-700">
-          <div class="container flex flex-col px-4 mx-auto space-y-4">
-            <a href="#home" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Home</a>
-            <a href="#about" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">About</a>
-            <a href="#skills" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Skills</a>
-            <a href="#projects" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Projects</a>
-            <a href="#contact" class="px-4 py-2 rounded mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Contact</a>
-          </div>
-        </div>
-      </nav>
 
-      <!-- Hero Section -->
-      <section id="home" class="relative flex items-center justify-center min-h-screen overflow-hidden">
-        <div id="particles-container" class="absolute inset-0 z-0"></div>
-        <div class="container z-10 px-4 mx-auto md:px-8">
-          <div class="text-center">
-            <h1 class="mb-4 text-5xl font-bold md:text-7xl" data-aos="fade-up">
-              Hi, I'm <span class="text-transparent bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 bg-clip-text">Nisandu</span>
-            </h1>
-            <h2 class="mb-8 text-xl md:text-2xl" data-aos="fade-up" data-aos-delay="300">
-              <span id="typing-text"></span>
-            </h2>
-            <div class="flex flex-col justify-center mb-12 space-y-4 sm:flex-row sm:space-y-0 sm:space-x-6" data-aos="fade-up" data-aos-delay="600">
-              <a href="#projects" class="btn-primary">
-                View Projects <i class="ml-2 fas fa-arrow-right"></i>
-              </a>
-              <a href="#contact" class="btn-secondary">
-                Contact Me <i class="ml-2 fas fa-envelope"></i>
-              </a>
-            </div>
-            <div class="absolute transform -translate-x-1/2 bottom-10 left-1/2 animate-bounce">
-              <a href="#about" class="text-3xl text-primary-500">
-                <i class="fas fa-chevron-down"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="py-24 bg-gray-100 dark:bg-dark-700">
-        <div class="container px-4 mx-auto md:px-8">
-          <h2 class="section-title" data-aos="fade-up">About Me</h2>
-          <div class="grid items-center grid-cols-1 gap-12 md:grid-cols-2">
-            <div class="order-2 md:order-1" data-aos="fade-right">
-              <p class="mb-6 text-lg">
-                I'm a full-stack engineer in the making, passionately exploring the vast world of software development. 
-                With a curious mind and dedicated approach, I'm constantly learning new technologies and building projects
-                that challenge my skills.
-              </p>
-              <p class="mb-6 text-lg">
-                My journey in tech started with a fascination for how digital solutions can solve real-world problems. 
-                Whether it's crafting intuitive user interfaces or architecting robust backend systems, I strive for 
-                excellence in every line of code I write.
-              </p>
-              <p class="text-lg">
-                When I'm not coding, you can find me exploring new technologies, contributing to open-source, or brainstorming
-                my next project idea.
-              </p>
-            </div>
-            <div class="flex justify-center order-1 md:order-2" data-aos="fade-left">
-              <div class="relative w-64 h-64 avatar-container md:w-80 md:h-80">
-                <div class="avatar-bg absolute inset-0 rounded-full bg-gradient-to-br from-primary-300 via-secondary-400 to-accent-300 animate-gradient bg-[length:400%_400%]"></div>
-                <div class="absolute flex items-center justify-center bg-white rounded-full avatar-content inset-4 dark:bg-dark-600">
-                  <img src="img/profile-pic (2).png" alt="Nissa's Profile Photo" class="object-cover w-full h-full rounded-full" />
-
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills Section -->
-      <section id="skills" class="py-24">
-        <div class="container px-4 mx-auto md:px-8">
-          <h2 class="section-title" data-aos="fade-up">My Skills</h2>
-          <div class="grid grid-cols-2 gap-6 mt-12 sm:grid-cols-3 md:grid-cols-4">
-            <!-- Skill cards will be generated by JavaScript -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="py-24 bg-gray-100 dark:bg-dark-700">
-        <div class="container px-4 mx-auto md:px-8">
-          <h2 class="section-title" data-aos="fade-up">My Projects</h2>
-          <div class="flex flex-wrap justify-center mt-8 mb-12 space-x-4">
-            <button class="project-filter-btn active" data-filter="all">All</button>
-            <button class="project-filter-btn" data-filter="frontend">Frontend</button>
-            <button class="project-filter-btn" data-filter="backend">Backend</button>
-            <button class="project-filter-btn" data-filter="fullstack">Full Stack</button>
-          </div>
-          <div class="grid grid-cols-1 gap-8 mt-4 md:grid-cols-2 lg:grid-cols-3 projects-container">
-            <!-- Project cards will be generated by JavaScript -->
-          </div>
-        </div>
-      </section>
-
-
-      <!-- Education Section -->
-<section id="education" class="py-24 bg-white dark:bg-dark-800">
-  <div class="container px-4 mx-auto md:px-8">
-    <h2 class="section-title" data-aos="fade-up">Education</h2>
-    <div class="mt-12 space-y-8">
-      
-      <!-- BIT - UCSC -->
-      <div class="p-6 transition-shadow rounded-lg shadow-md bg-gray-50 dark:bg-dark-600" data-aos="fade-up">
-        <h3 class="text-xl font-semibold text-primary-500">Bachelor of Information Technology (BIT)</h3>
-        <p class="text-gray-700 dark:text-gray-300">University of Colombo, Sri Lanka</p>
-        <span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">2025 - Present</span>
-        <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
-          Enrolled in UCSC’s prestigious external IT degree program. <br/>
-          <strong>Expected Completion:</strong> 2027
-        </p>
-      </div>
-
-      <!-- Diploma in Software Engineering -->
-      <div class="p-6 transition-shadow rounded-lg shadow-md bg-gray-50 dark:bg-dark-600" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="text-xl font-semibold text-primary-500">Diploma in Software Engineering</h3>
-        <p class="text-gray-700 dark:text-gray-300">Institute of Computer Engineering Technology (iCET)</p>
-        <span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">2024 - 2025</span>
-        <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
-          A focused program covering modern software engineering principles, development tools, and real-world applications.
-        </p>
-      </div>
-
-      <!-- G.C.E. A/L -->
-      <div class="p-6 transition-shadow rounded-lg shadow-md bg-gray-50 dark:bg-dark-600" data-aos="fade-up" data-aos-delay="200">
-        <h3 class="text-xl font-semibold text-primary-500">G.C.E. Advanced Level (A/L)</h3>
-        <p class="text-gray-700 dark:text-gray-300">D.S. Senanayake College, Colombo 07</p>
-        <span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">2019</span>
-        <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
-          Achieved excellent results: A, 2 Bs.
-        </p>
-      </div>
-
-      <!-- G.C.E. O/L -->
-      <div class="p-6 transition-shadow rounded-lg shadow-md bg-gray-50 dark:bg-dark-600" data-aos="fade-up" data-aos-delay="300">
-        <h3 class="text-xl font-semibold text-primary-500">G.C.E. Ordinary Level (O/L)</h3>
-        <p class="text-gray-700 dark:text-gray-300">D.S. Senanayake College, Colombo 07</p>
-        <span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">2016</span>
-        <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
-          Passed with distinction: 7 As and 2 Bs.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-      <!-- Contact Section -->
-      <section id="contact" class="py-24">
-        <div class="container px-4 mx-auto md:px-8">
-          <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
-          <div class="grid grid-cols-1 gap-12 mt-12 lg:grid-cols-2">
-            <div data-aos="fade-right">
-              <h3 class="mb-6 text-2xl font-bold">Let's Talk</h3>
-              <p class="mb-8 text-lg">
-                Have a project in mind or just want to say hello? Feel free to reach out!
-                I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
-              </p>
-              <div class="space-y-4">
-                <div class="flex items-center">
-                  <div class="mr-4 text-2xl text-primary-500"><i class="fas fa-envelope"></i></div>
-                  <span>nisanduab@gmail.com</span>
-                </div>
-                <div class="flex items-center">
-                  <div class="mr-4 text-2xl text-primary-500"><i class="fas fa-map-marker-alt"></i></div>
-                  <span>Colombo, Sri Lanka</span>
-                </div>
-              </div>
-              <div class="flex mt-8 space-x-6">
-                <a href="https://github.com/NisanduGimhan" class="social-icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/nisandug/" class="social-icon">
-                  <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://medium.com/@nisanduab" class="social-icon">
-                 <i class="fab fa-medium"></i>
-                </a>
-              </div>
-            </div>
-            <div data-aos="fade-left">
-              <form id="contact-form" class="space-y-6">
-                <div class="form-group">
-                  <label for="name" class="form-label">Name</label>
-                  <input type="text" id="name" name="name" class="form-input" required>
-                  <span class="error-message" id="name-error"></span>
-                </div>
-                <div class="form-group">
-                  <label for="email" class="form-label">Email</label>
-                  <input type="email" id="email" name="email" class="form-input" required>
-                  <span class="error-message" id="email-error"></span>
-                </div>
-                <div class="form-group">
-                  <label for="message" class="form-label">Message</label>
-                  <textarea id="message" name="message" class="h-32 form-input" required></textarea>
-                  <span class="error-message" id="message-error"></span>
-                </div>
-                <button type="submit" class="w-full btn-primary">
-                  Send Message <i class="ml-2 fas fa-paper-plane"></i>
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="py-8 text-white bg-gray-900">
-        <div class="container px-4 mx-auto md:px-8">
-          <div class="flex flex-col items-center justify-between md:flex-row">
-            <div class="mb-4 text-center md:text-left md:mb-0">
-              <div class="mb-2 text-2xl font-bold text-transparent bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 bg-clip-text">
-                Nissa
-              </div>
-              <p>&copy; 2025 All Rights Reserved</p>
-            </div>
-            <div class="flex space-x-6">
-              <a href="https://github.com/NisanduGimhan" class="transition-colors hover:text-primary-400">
-                <i class="fab fa-github"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/nisandug/" class="transition-colors hover:text-primary-400">
-                <i class="fab fa-linkedin"></i>
-              </a>
-              <a href="#" class="transition-colors hover:text-primary-400">
-                <i class="fab fa-twitter"></i>
-              </a>
-              <a href="#" class="transition-colors hover:text-primary-400">
-                <i class="fab fa-dribbble"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-        <button id="scroll-to-top" class="fixed p-3 text-white transition-opacity rounded-full shadow-lg opacity-0 bottom-6 right-6 bg-primary-500">
-          <i class="fas fa-arrow-up"></i>
-        </button>
-      </footer>
-    </div>
-    
-    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
-      <div class="fixed inset-0 bg-black opacity-50 modal-overlay"></div>
-      <div class="z-50 w-11/12 mx-auto overflow-hidden bg-white rounded-lg shadow-lg modal-container dark:bg-dark-700 md:max-w-md">
-        <div class="px-6 py-8 text-center modal-content">
-          <div class="mb-4 text-5xl text-success-500">
-            <i class="fas fa-check-circle"></i>
-          </div>
-          <h3 class="mb-2 text-2xl font-bold">Success!</h3>
-          <p class="mb-6">Your message has been sent successfully.</p>
-          <button id="modal-close" class="btn-primary">
-            Close
+        <div class="flex items-center lg:hidden">
+          <button id="theme-toggle-mobile"
+            class="p-2 mr-3 transition-colors rounded-xl bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 text-gray-700 dark:text-gray-200">
+            <i class="fas fa-moon dark:hidden"></i>
+            <i class="hidden fas fa-sun dark:block"></i>
+          </button>
+          <button id="mobile-menu-button"
+            class="p-2 text-xl rounded-xl bg-gray-100 dark:bg-dark-700 text-gray-800 dark:text-gray-100">
+            <i class="fas fa-bars"></i>
           </button>
         </div>
       </div>
+
+      <div id="mobile-menu"
+        class="absolute left-0 right-0 hidden py-4 transition-all bg-white/95 backdrop-blur-md shadow-xl lg:hidden top-full dark:bg-dark-700/95 border-b border-gray-100 dark:border-dark-600">
+        <div class="container flex flex-col px-4 mx-auto space-y-3">
+          <a href="#home"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Home</a>
+          <a href="#about"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">About</a>
+          <a href="#experience"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Experience</a>
+          <a href="#skills"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Skills</a>
+          <a href="#projects"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Projects</a>
+          <a href="#education"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Education</a>
+          <a href="#references"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">References</a>
+          <a href="#contact"
+            class="px-4 py-2.5 rounded-xl font-medium mobile-nav-link hover:bg-gray-100 dark:hover:bg-dark-600">Contact</a>
+          <a href="https://www.linkedin.com/in/nisandug" target="_blank"
+            class="px-4 py-2.5 rounded-xl font-semibold bg-primary-500 text-white text-center flex items-center justify-center gap-2">
+            <i class="fab fa-linkedin"></i> Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+      class="relative flex items-center justify-center min-h-screen pt-20 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-dark-800 dark:via-dark-900 dark:to-dark-800">
+      <div id="particles-container" class="absolute inset-0 z-0 opacity-40"></div>
+
+      <div class="container z-10 px-4 mx-auto text-center md:px-8">
+        <div class="max-w-4xl mx-auto">
+          <div data-aos="fade-up"
+            class="inline-flex items-center px-4 py-2 mb-6 rounded-full bg-primary-50 dark:bg-primary-950/50 text-primary-600 dark:text-primary-300 border border-primary-200/60 dark:border-primary-800/40 text-xs md:text-sm font-semibold tracking-wide">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-500 animate-pulse mr-2.5"></span>
+            Associate Software Engineer @ Helixz Solutions (Pvt) Ltd
+          </div>
+
+          <h1 class="mb-4 text-4xl font-extrabold md:text-6xl lg:text-7xl tracking-tight text-gray-900 dark:text-white"
+            data-aos="fade-up" data-aos-delay="150">
+            Hi, I'm <span
+              class="text-transparent bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500 bg-clip-text">Nisandu
+              Gimhan</span>
+          </h1>
+
+          <h2
+            class="mb-6 text-xl font-semibold md:text-2xl min-h-[3.5rem] flex items-center justify-center text-secondary-600 dark:text-secondary-300"
+            data-aos="fade-up" data-aos-delay="300">
+            <span id="typing-text"></span>
+          </h2>
+
+          <p class="max-w-2xl mx-auto mb-10 text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed"
+            data-aos="fade-up" data-aos-delay="450">
+            Architecting secure microservices, agentic AI systems, vector search indexing, and resilient cloud
+            infrastructure to power enterprise grade applications.
+          </p>
+
+          <div class="flex flex-col justify-center gap-4 sm:flex-row sm:gap-6 mb-12" data-aos="fade-up"
+            data-aos-delay="600">
+            <a href="#experience" class="btn-primary">
+              Explore Experience <i class="ml-2.5 fas fa-briefcase"></i>
+            </a>
+            <a href="#projects" class="btn-secondary">
+              View Projects <i class="ml-2.5"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/nisandug" target="_blank"
+              class="px-6 py-3 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg inline-flex items-center justify-center">
+              LinkedIn Profile <i class="ml-2.5 fab fa-linkedin"></i>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-center gap-6 pt-4 text-gray-500 dark:text-gray-400" data-aos="fade-up"
+            data-aos-delay="750">
+            <a href="https://www.linkedin.com/in/nisandug" target="_blank"
+              class="hover:text-primary-500 transition-colors text-xl">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="mailto:nisanduab@gmail.com" class="hover:text-primary-500 transition-colors text-xl">
+              <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://medium.com/@nisanduab" target="_blank"
+              class="hover:text-primary-500 transition-colors text-xl">
+              <i class="fab fa-medium"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+        <a href="#about" class="text-2xl text-primary-500 hover:text-primary-600 transition-colors">
+          <i class="fas fa-chevron-down"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white dark:bg-dark-800">
+      <div class="container px-4 mx-auto md:px-8">
+        <h2 class="section-title" data-aos="fade-up">About Me</h2>
+
+        <div class="grid items-center grid-cols-1 gap-12 mt-12 lg:grid-cols-12">
+          <div class="lg:col-span-7 order-2 lg:order-1" data-aos="fade-right">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent-500 mb-2 block">Engineering
+              Profile</span>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white mb-6">
+              Associate Software Engineer specializing in Full Stack Development & Cloud Architecture
+            </h3>
+
+            <p class="mb-5 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              I am an <strong class="font-bold text-gray-900 dark:text-white">Associate Software Engineer</strong> at
+              <strong class="font-bold text-gray-900 dark:text-white">Helixz Solutions (Pvt) Ltd</strong>, passionate
+              about solving
+              complex enterprise challenges through clean software architecture, robust microservices, cutting edge AI,
+              and intuitive user experiences.
+            </p>
+
+            <p class="mb-5 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              My day to day work spans engineering secure <strong class="font-bold text-gray-900 dark:text-white">Spring
+                Boot & NestJS</strong> distributed microservices handling
+              multi party payouts with 100% data consistency, designing <strong
+                class="font-bold text-gray-900 dark:text-white">LangChain & LangGraph agentic AI workflows</strong>
+              with specialized vector RAG pipelines, and deploying containerized workloads across multi node clusters
+              using <strong class="font-bold text-gray-900 dark:text-white">Docker, AWS, and GitOps CI/CD</strong>.
+            </p>
+
+            <p class="mb-5 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              On the frontend & UI engineering side, I design and build modern, responsive applications using <strong
+                class="font-bold text-gray-900 dark:text-white">React, Next.js, Angular 17, Tailwind CSS,
+                Shadcn/ui</strong>, and <strong class="font-bold text-gray-900 dark:text-white">RTK Query</strong>,
+              translating custom <strong class="font-bold text-gray-900 dark:text-white">Figma UI/UX prototypes</strong>
+              into seamless web interfaces.
+            </p>
+
+            <p class="mb-8 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              Additionally, I pursue my <strong class="font-bold text-gray-900 dark:text-white">Bachelor of Information
+                Technology (BIT)</strong> at the <strong class="font-bold text-gray-900 dark:text-white">University of
+                Colombo, Sri
+                Lanka</strong>, combining solid theoretical computer science foundations with real world enterprise
+              product
+              delivery.
+            </p>
+
+          </div>
+
+          <div class="flex justify-center lg:col-span-5 order-1 lg:order-2" data-aos="fade-left">
+            <div class="relative w-72 h-72 md:w-88 md:h-88">
+
+              <div class="relative w-full h-full rounded-3xl overflow-hidden">
+                <img src="img/profile-pic (2).png" alt="Nisandu Gimhan Profile" class="object-cover w-full h-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-gray-50 dark:bg-dark-900">
+      <div class="container px-4 mx-auto md:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-wider text-primary-500 mb-2 block"
+            data-aos="fade-up">Professional Career</span>
+          <h2 class="section-title" data-aos="fade-up">Professional Experience</h2>
+          <p class="text-gray-600 dark:text-gray-300 text-base" data-aos="fade-up" data-aos-delay="100">
+            Proven track record of engineering distributed systems, microservices, intelligent AI workflows, and cloud
+            observability in enterprise settings.
+          </p>
+        </div>
+
+        <div id="experience-container" class="max-w-4xl mx-auto">
+          <!-- Dynamic Content from experience.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-white dark:bg-dark-800">
+      <div class="container px-4 mx-auto md:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-accent-500 mb-2 block" data-aos="fade-up">Tech
+            Stack & Competencies</span>
+          <h2 class="section-title" data-aos="fade-up">Technical Competencies</h2>
+
+          <!-- Skill Filter Category Buttons -->
+          <div class="flex flex-wrap justify-center gap-2 mt-8" data-aos="fade-up" data-aos-delay="100">
+            <button class="skill-filter-btn active" data-skill-filter="all">All Tech</button>
+            <button class="skill-filter-btn" data-skill-filter="backend">Backend Architecture</button>
+            <button class="skill-filter-btn" data-skill-filter="ai">AI & Vector RAG</button>
+            <button class="skill-filter-btn" data-skill-filter="database">Databases & Search</button>
+            <button class="skill-filter-btn" data-skill-filter="devops">Cloud & Observability</button>
+            <button class="skill-filter-btn" data-skill-filter="frontend">Frontend & UI</button>
+          </div>
+        </div>
+
+        <div id="skills-grid"
+          class="grid grid-cols-2 gap-4 mt-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 max-w-6xl mx-auto">
+          <!-- Skill Cards generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-gray-50 dark:bg-dark-900">
+      <div class="container px-4 mx-auto md:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-primary-500 mb-2 block"
+            data-aos="fade-up">Portfolio Showcase</span>
+          <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+
+          <!-- Filter buttons -->
+          <div class="flex flex-wrap justify-center gap-2 mt-8" data-aos="fade-up" data-aos-delay="100">
+            <button class="project-filter-btn active" data-filter="all">All Projects</button>
+            <button class="project-filter-btn" data-filter="featured">Featured Industry</button>
+            <button class="project-filter-btn" data-filter="ai">AI & Intelligent Systems</button>
+            <button class="project-filter-btn" data-filter="fullstack">Full Stack</button>
+            <button class="project-filter-btn" data-filter="backend">Backend & Architecture</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 mt-8 md:grid-cols-2 lg:grid-cols-3 projects-container max-w-7xl mx-auto">
+          <!-- Project cards generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 bg-white dark:bg-dark-800">
+      <div class="container px-4 mx-auto md:px-8 max-w-5xl">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-wider text-accent-500 mb-2 block"
+            data-aos="fade-up">Academic Qualification</span>
+          <h2 class="section-title" data-aos="fade-up">Education & Credentials</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- BIT - UCSC -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-700 border border-gray-100 dark:border-dark-600 transition-all hover:shadow-xl hover:border-primary-500/40"
+            data-aos="fade-up">
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="px-3 py-1 text-xs font-bold rounded-full bg-primary-100 dark:bg-primary-950/60 text-primary-600 dark:text-primary-300">
+                2025 – Present
+              </span>
+              <i class="fas fa-graduation-cap text-2xl text-primary-500"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-1">Bachelor of Information Technology
+              (BIT)</h3>
+            <p class="text-sm font-semibold text-primary-500 mb-3">University of Colombo, Sri Lanka</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              Enrolled in UCSC’s prestigious IT degree program focusing on software engineering algorithms, computer
+              systems architecture, and web tech.
+            </p>
+          </div>
+
+          <!-- Diploma in Software Engineering -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-700 border border-gray-100 dark:border-dark-600 transition-all hover:shadow-xl hover:border-primary-500/40"
+            data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="px-3 py-1 text-xs font-bold rounded-full bg-accent-100 dark:bg-accent-950/60 text-accent-600 dark:text-accent-300">
+                2024 – 2025
+              </span>
+              <i class="fas fa-laptop-code text-2xl text-accent-500"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-1">Diploma in Software Engineering</h3>
+            <p class="text-sm font-semibold text-accent-500 mb-3">Institute of Computer Engineering Technology (ICET)
+            </p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              Intensive practical engineering program covering full-stack software design principles, enterprise
+              Java/Spring Boot, modern frontend frameworks, and cloud tooling.
+            </p>
+          </div>
+
+          <!-- G.C.E. A/L -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-700 border border-gray-100 dark:border-dark-600 transition-all hover:shadow-xl hover:border-primary-500/40"
+            data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="px-3 py-1 text-xs font-bold rounded-full bg-secondary-100 dark:bg-secondary-950/60 text-secondary-600 dark:text-secondary-300">
+                Secondary Education
+              </span>
+              <i class="fas fa-award text-2xl text-secondary-500"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-1">G.C.E. Advanced Level (A/L)</h3>
+            <p class="text-sm font-semibold text-secondary-500 mb-3">D.S. Senanayake College, Colombo 07</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              Passed with top tier distinction: <strong class="text-gray-800 dark:text-gray-100">A, 2 Bs</strong>.
+            </p>
+          </div>
+
+          <!-- G.C.E. O/L -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-700 border border-gray-100 dark:border-dark-600 transition-all hover:shadow-xl hover:border-primary-500/40"
+            data-aos="fade-up" data-aos-delay="300">
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="px-3 py-1 text-xs font-bold rounded-full bg-secondary-100 dark:bg-secondary-950/60 text-secondary-600 dark:text-secondary-300">
+                Secondary Education
+              </span>
+              <i class="fas fa-medal text-2xl text-secondary-500"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-1">G.C.E. Ordinary Level (O/L)</h3>
+            <p class="text-sm font-semibold text-secondary-500 mb-3">D.S. Senanayake College, Colombo 07</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              Passed with high academic honors: <strong class="text-gray-800 dark:text-gray-100">7 As, 2 Bs</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" class="py-24 bg-gray-50 dark:bg-dark-900">
+      <div class="container px-4 mx-auto md:px-8 max-w-5xl">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-wider text-primary-500 mb-2 block"
+            data-aos="fade-up">Professional Endorsements</span>
+          <h2 class="section-title" data-aos="fade-up">Professional References</h2>
+          <p class="text-gray-600 dark:text-gray-300 text-base" data-aos="fade-up" data-aos-delay="100">
+            Industry leaders and engineering mentors who can vouch for my technical execution, work ethic, and software
+            engineering capabilities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Ref 1 -->
+          <div
+            class="p-8 rounded-2xl bg-white dark:bg-dark-700 border border-gray-100 dark:border-dark-600 shadow-lg hover:shadow-xl transition-all duration-300"
+            data-aos="fade-up">
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950/60 text-primary-500 flex items-center justify-center text-2xl font-black">
+                DK
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-gray-900 dark:text-white">Dinuka Kodithuwakku</h3>
+                <p class="text-sm font-semibold text-primary-500">Technical Lead @ Sysco LABS Sri Lanka</p>
+              </div>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-gray-100 dark:border-dark-600 text-sm">
+              <a href="mailto:dinuka.nadeeshan1993@gmail.com"
+                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-500 transition-colors">
+                <i class="fas fa-envelope text-primary-500 w-6"></i> dinuka.nadeeshan1993@gmail.com
+              </a>
+              <a href="tel:+94710312437"
+                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary-500 transition-colors">
+                <i class="fas fa-phone text-primary-500 w-6"></i> +94 710312437
+              </a>
+            </div>
+          </div>
+
+          <!-- Ref 2 -->
+          <div
+            class="p-8 rounded-2xl bg-white dark:bg-dark-700 border border-gray-100 dark:border-dark-600 shadow-lg hover:shadow-xl transition-all duration-300"
+            data-aos="fade-up" data-aos-delay="150">
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-accent-100 dark:bg-accent-950/60 text-accent-500 flex items-center justify-center text-2xl font-black">
+                CK
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-gray-900 dark:text-white">Chamith Kodikara</h3>
+                <p class="text-sm font-semibold text-accent-500">Tech Leader & Java Specialist @ Statista Germany</p>
+              </div>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-gray-100 dark:border-dark-600 text-sm">
+              <a href="mailto:chamiths.kodikara@gmail.com"
+                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-accent-500 transition-colors">
+                <i class="fas fa-envelope text-accent-500 w-6"></i> chamiths.kodikara@gmail.com
+              </a>
+              <a href="tel:+94714948048"
+                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-accent-500 transition-colors">
+                <i class="fas fa-phone text-accent-500 w-6"></i> +94 714948048
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white dark:bg-dark-800">
+      <div class="container px-4 mx-auto md:px-8 max-w-6xl">
+        <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+
+        <div class="grid grid-cols-1 gap-12 mt-12 lg:grid-cols-2">
+          <div data-aos="fade-right">
+            <h3 class="mb-4 text-2xl font-extrabold text-gray-900 dark:text-white">Let's Connect & Collaborate</h3>
+            <p class="mb-8 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              Whether you have an enterprise project, microservices architectural query, AI agent integration
+              requirement, or engineering opportunity, feel free to reach out!
+            </p>
+
+            <div class="space-y-5 mb-8">
+              <a href="mailto:nisanduab@gmail.com" class="flex items-center gap-4 group">
+                <div
+                  class="w-12 h-12 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-500 flex items-center justify-center text-xl group-hover:bg-primary-500 group-hover:text-white transition-all">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-gray-400">Email Address</div>
+                  <div
+                    class="text-base font-bold text-gray-800 dark:text-gray-100 group-hover:text-primary-500 transition-colors">
+                    nisanduab@gmail.com</div>
+                </div>
+              </a>
+
+              <a href="tel:+94756927934" class="flex items-center gap-4 group">
+                <div
+                  class="w-12 h-12 rounded-xl bg-accent-50 dark:bg-accent-950/60 text-accent-500 flex items-center justify-center text-xl group-hover:bg-accent-500 group-hover:text-white transition-all">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-gray-400">Phone Number</div>
+                  <div
+                    class="text-base font-bold text-gray-800 dark:text-gray-100 group-hover:text-accent-500 transition-colors">
+                    +94 756927934</div>
+                </div>
+              </a>
+
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-secondary-50 dark:bg-secondary-950/60 text-secondary-500 flex items-center justify-center text-xl">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-gray-400">Location</div>
+                  <div class="text-base font-bold text-gray-800 dark:text-gray-100">Colombo, Sri Lanka</div>
+                </div>
+              </div>
+            </div>
+
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">Connect Across Platforms</h4>
+            <div class="flex gap-4">
+              <a href="https://www.linkedin.com/in/nisandug" target="_blank" class="social-icon">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="https://medium.com/@nisanduab" target="_blank" class="social-icon">
+                <i class="fab fa-medium"></i>
+              </a>
+            </div>
+          </div>
+
+          <div data-aos="fade-left">
+            <form id="contact-form"
+              class="space-y-5 p-8 rounded-2xl bg-gray-50 dark:bg-dark-700 border border-gray-100 dark:border-dark-600 shadow-lg">
+              <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+                <span class="error-message" id="name-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="your.email@domain.com"
+                  required>
+                <span class="error-message" id="email-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" class="h-32 form-input" placeholder="How can I help you?"
+                  required></textarea>
+                <span class="error-message" id="message-error"></span>
+              </div>
+              <button type="submit" class="w-full btn-primary">
+                Send Message <i class="ml-2.5 fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-white bg-gray-950 border-t border-gray-800">
+      <div class="container px-4 mx-auto md:px-8">
+        <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div class="text-center md:text-left">
+            <div
+              class="mb-1 text-2xl font-black text-transparent bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 bg-clip-text">
+              Nisandu Gimhan
+            </div>
+            <p class="text-sm text-gray-400">Associate Software Engineer | &copy; 2026 All Rights Reserved</p>
+          </div>
+
+          <div class="flex gap-6 text-xl text-gray-400">
+            <a href="https://www.linkedin.com/in/nisandug" target="_blank"
+              class="hover:text-primary-400 transition-colors">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://medium.com/@nisanduab" target="_blank" class="hover:text-primary-400 transition-colors">
+              <i class="fab fa-medium"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <button id="scroll-to-top"
+        class="fixed p-3.5 text-white transition-opacity rounded-xl shadow-xl opacity-0 bottom-6 right-6 bg-primary-500 hover:bg-primary-600">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm modal-overlay"></div>
+    <div
+      class="z-50 w-11/12 mx-auto overflow-hidden bg-white rounded-2xl shadow-2xl modal-container dark:bg-dark-700 md:max-w-md border border-gray-100 dark:border-dark-600">
+      <div class="px-6 py-8 text-center modal-content">
+        <div class="mb-4 text-5xl text-accent-500">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3 class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Message Sent!</h3>
+        <p class="mb-6 text-gray-600 dark:text-gray-300">Thank you for reaching out. I will get back to you as soon as
+          possible.</p>
+        <button id="modal-close" class="btn-primary">
+          Close
+        </button>
+      </div>
     </div>
-    
-    <script type="module" src="/src/main.js"></script>
-  </body>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

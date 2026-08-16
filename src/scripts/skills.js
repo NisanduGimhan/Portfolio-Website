@@ -1,126 +1,75 @@
 export function initSkills() {
-  const skillsContainer = document.querySelector("#skills .grid");
+  const skillsContainer = document.querySelector("#skills-grid");
+  const filterButtons = document.querySelectorAll(".skill-filter-btn");
 
-  // Skills data
+  if (!skillsContainer) return;
+
+  // Technical Competencies data without percentage metrics
   const skills = [
-    {
-      name: "HTML",
-      icon: "fab fa-html5",
-      color: "#e34f26",
-      level: 90,
-    },
-    {
-      name: "CSS",
-      icon: "fab fa-css3-alt",
-      color: "#1572b6",
-      level: 85,
-    },
-    {
-      name: "JavaScript",
-      icon: "fab fa-js",
-      color: "#f7df1e",
-      level: 70,
-    },
-    // {
-    //   name: "React",
-    //   icon: "fab fa-react",
-    //   color: "#61dafb",
-    //   level: 75,
-    // },
-    {
-      name: "Node.js",
-      icon: "fab fa-node-js",
-      color: "#339933",
-      level: 50,
-    },
-    
-    {
-      name: "Java",
-      icon: "fab fa-java",
-      color: "#007396",
-      level: 70,
-    },
-    {
-      name: "Spring Boot",
-      icon: "fas fa-leaf",
-      color: "#6db33f",
-      level: 55,
-    },
-    {
-      name: "MySQL",
-      icon: "fas fa-database",
-      color: "#4479a1",
-      level: 70,
-    },
-    {
-      name: "MongoDB",
-      icon: "fas fa-database",
-      color: "#47a248",
-      level: 50,
-    },
-    {
-      name: "Git",
-      icon: "fab fa-git-alt",
-      color: "#f05032",
-      level: 50,
-    },
-    {
-      name: "Docker",
-      icon: "fab fa-docker",
-      color: "#2496ed",
-      level: 40,
-    },
+    // Backend & AI
+    { name: "Microservices Architecture", icon: "fas fa-cubes", category: "backend" },
+    { name: "Spring Boot", icon: "fas fa-leaf", category: "backend" },
+    { name: "NestJS", icon: "fab fa-node-js", category: "backend" },
+    { name: "Java", icon: "fab fa-java", category: "backend" },
+    { name: "TypeScript", icon: "fas fa-code", category: "backend" },
+    { name: "Python / LangChain", icon: "fab fa-python", category: "ai" },
+    { name: "Vector RAG & AI Workflows", icon: "fas fa-brain", category: "ai" },
+
+    // Databases & Search
+    { name: "PostgreSQL", icon: "fas fa-database", category: "database" },
+    { name: "MySQL", icon: "fas fa-database", category: "database" },
+    { name: "Elasticsearch", icon: "fas fa-search", category: "database" },
+    { name: "Vector Search", icon: "fas fa-network-wired", category: "database" },
+
+    // Cloud, DevOps & Observability
+    { name: "Docker", icon: "fab fa-docker", category: "devops" },
+    { name: "AWS (S3/EC2)", icon: "fab fa-aws", category: "devops" },
+    { name: "GitOps & CI/CD", icon: "fas fa-sync-alt", category: "devops" },
+    { name: "OpenTelemetry", icon: "fas fa-chart-line", category: "devops" },
+    { name: "Prometheus & Grafana", icon: "fas fa-tachometer-alt", category: "devops" },
+    { name: "Git & Version Control", icon: "fab fa-git-alt", category: "devops" },
+
+    // Frontend & UI
+    { name: "React", icon: "fab fa-react", category: "frontend" },
+    { name: "Next.js", icon: "fas fa-layer-group", category: "frontend" },
+    { name: "Angular 17", icon: "fab fa-angular", category: "frontend" },
+    { name: "Tailwind CSS & Shadcn", icon: "fab fa-css3-alt", category: "frontend" },
+    { name: "RTK Query", icon: "fas fa-project-diagram", category: "frontend" },
+    { name: "Figma UI/UX", icon: "fab fa-figma", category: "frontend" }
   ];
 
-  // Generate skill cards
-  skills.forEach((skill) => {
-    const skillCard = document.createElement("div");
-    skillCard.className = "skill-card";
-    skillCard.setAttribute("data-aos", "fade-up");
+  function renderSkills(category = "all") {
+    skillsContainer.innerHTML = "";
 
-    const progressCircle = createProgressCircle(skill.level, skill.color);
+    const filteredSkills = category === "all" 
+      ? skills 
+      : skills.filter(s => s.category === category);
 
-    skillCard.innerHTML = `
-      <i class="${skill.icon} skill-icon" style="color: ${skill.color}"></i>
-      <h3 class="text-lg font-semibold mb-2">${skill.name}</h3>
-      <div class="progress-container">
-        ${progressCircle}
-      </div>
-    `;
+    filteredSkills.forEach((skill, index) => {
+      const skillCard = document.createElement("div");
+      skillCard.className = "skill-card group hover:border-primary-500/50 transition-all duration-300 transform hover:-translate-y-2 shadow-sm hover:shadow-lg p-5 rounded-2xl bg-white dark:bg-dark-700 border border-gray-100 dark:border-dark-600 flex flex-col items-center justify-center text-center";
+      skillCard.setAttribute("data-aos", "fade-up");
+      skillCard.setAttribute("data-aos-delay", (index * 30).toString());
 
-    skillsContainer.appendChild(skillCard);
+      skillCard.innerHTML = `
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-3 bg-gray-50 dark:bg-dark-600/80 group-hover:scale-110 transition-transform text-gray-800 dark:text-gray-100 shadow-sm border border-gray-100 dark:border-dark-500">
+          <i class="${skill.icon} text-2xl"></i>
+        </div>
+        <h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 leading-snug">${skill.name}</h3>
+      `;
 
-    // Animate progress circle on scroll
-    setTimeout(() => {
-      const circle = skillCard.querySelector("circle:last-child");
-      const circumference = 2 * Math.PI * 40;
-      const offset = circumference - (skill.level / 100) * circumference;
-      circle.style.strokeDashoffset = offset;
-    }, 500);
+      skillsContainer.appendChild(skillCard);
+    });
+  }
+
+  renderSkills();
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const category = btn.getAttribute("data-skill-filter");
+      renderSkills(category);
+    });
   });
-}
-
-// Create SVG progress circle
-function createProgressCircle(percentage, color) {
-  const radius = 40;
-  const circumference = 2 * Math.PI * radius;
-
-  return `
-    <svg width="100" height="100" viewBox="0 0 100 100" class="mt-2">
-      <circle cx="50" cy="50" r="${radius}" fill="none" stroke="#e6e6e6" stroke-width="8" />
-      <circle 
-        cx="50" 
-        cy="50" 
-        r="${radius}" 
-        fill="none" 
-        stroke="${color}" 
-        stroke-width="8" 
-        stroke-dasharray="${circumference}" 
-        stroke-dashoffset="${circumference}"
-        transform="rotate(-90 50 50)" 
-        style="transition: stroke-dashoffset 1s ease-in-out"
-      />
-      <text x="50" y="55" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor">${percentage}%</text>
-    </svg>
-  `;
 }
